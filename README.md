@@ -38,7 +38,7 @@ A parte em Python (validar, gerar AUX, calcular Ybus, processar resultados) func
 
 ```powershell
 # Clonar o repositório
-git clone https://github.com/<seu-usuario>/powerworld-asp1.git
+git clone https://github.com/franh5225-web/powerworld-asp1.git
 cd powerworld-asp1
 
 # Criar o ambiente virtual e instalar a dependência
