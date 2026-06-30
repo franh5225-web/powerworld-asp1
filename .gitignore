@@ -1,0 +1,25 @@
+# Ambientes virtuais (cada aluno cria o seu com requirements.txt)
+.venv/
+venv/
+env/
+
+# Cache e bytecode do Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Saídas geradas em tempo de execução
+logs/
+
+# Documentos e casos pessoais
+*.pdf
+*.PWB
+*.pwd
+*.zip
+
+# Editor / sistema
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store

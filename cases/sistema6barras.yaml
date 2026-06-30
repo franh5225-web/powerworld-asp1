@@ -1,0 +1,140 @@
+estudo:
+  nome: "Sistema 6 Barras - ASP 1"
+  tipo: "fluxo_de_carga"
+  base_mva: 100
+  frequencia_hz: 60
+
+caso_base:
+  nome: "q1_caso_base"
+
+barras:
+  - numero: 1
+    nome: "BARRA 1"
+    tipo: Slack
+    tensao_nominal_kv: 230
+    v_pu: 1.05
+    angulo_graus: 0.0
+
+  - numero: 2
+    nome: "BARRA 2"
+    tipo: PQ
+    tensao_nominal_kv: 230
+
+  - numero: 3
+    nome: "BARRA 3"
+    tipo: PQ
+    tensao_nominal_kv: 230
+
+  - numero: 4
+    nome: "BARRA 4"
+    tipo: PQ
+    tensao_nominal_kv: 69
+
+  - numero: 5
+    nome: "BARRA 5"
+    tipo: PV
+    tensao_nominal_kv: 138
+    v_pu: 1.0
+
+  - numero: 6
+    nome: "BARRA 6"
+    tipo: PQ
+    tensao_nominal_kv: 230
+
+geradores:
+  - id: G1
+    barra: 1
+    status: fechado
+    pg_mw: 0       # slack — valor calculado pelo solver
+    qg_mvar: 0
+    v_setpoint_pu: 1.05
+    pmin_mw: 0
+    pmax_mw: 9999
+    qmin_mvar: -9999
+    qmax_mvar: 9999
+
+  - id: G5
+    barra: 5
+    status: fechado
+    pg_mw: 25
+    qg_mvar: 0     # reativo calculado pelo solver
+    v_setpoint_pu: 1.0
+    pmin_mw: 0
+    pmax_mw: 50
+    qmin_mvar: -20
+    qmax_mvar: 30
+
+cargas:
+  - id: L2
+    barra: 2
+    status: fechado
+    pl_mw: 50.0
+    ql_mvar: 37.5
+
+  - id: L4
+    barra: 4
+    status: fechado
+    pl_mw: 30.0
+    ql_mvar: 22.5
+
+  - id: L6
+    barra: 6
+    status: fechado
+    pl_mw: 50.0
+    ql_mvar: 35.0
+
+# Linhas de transmissão (parâmetros em pu na base 100 MVA)
+ramos:
+  - id: L1-2
+    de: 1
+    para: 2
+    circuito: 1
+    status: fechado
+    r_pu: 0.01252
+    x_pu: 0.12218
+    b_pu: 0.03853
+    limite_mva: 80
+
+  - id: L1-6
+    de: 1
+    para: 6
+    circuito: 1
+    status: fechado
+    r_pu: 0.02859
+    x_pu: 0.23429
+    b_pu: 0.03785
+    limite_mva: 70
+
+  - id: L2-3
+    de: 2
+    para: 3
+    circuito: 1
+    status: fechado
+    r_pu: 0.01477
+    x_pu: 0.11293
+    b_pu: 0.03936
+    limite_mva: 40
+
+# Transformadores (tap=1.0 em pu das bases de cada lado)
+transformadores:
+  - id: T5-2
+    de: 5
+    para: 2
+    circuito: 1
+    status: fechado
+    r_pu: 0.02115
+    x_pu: 0.21993
+    b_pu: 0.0
+    tap: 1.0
+    limite_mva: 30
+
+  - id: T3-4
+    de: 3
+    para: 4
+    circuito: 1
+    status: fechado
+    r_pu: 0.01001
+    x_pu: 0.11998
+    b_pu: 0.0
+    tap: 1.0
+    limite_mva: 50

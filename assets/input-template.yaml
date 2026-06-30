@@ -1,0 +1,201 @@
+estudo:
+  nome: ""
+  disciplina: "ASP 1"
+  professor: "Methodio"
+  tipo: ""
+  base_mva: 100
+  sistema_unidades: "pu"
+  descricao: ""
+  observacoes: ""
+
+caso_base:
+  nome: "caso_base"
+  descricao: ""
+  objetivo: ""
+  condicao_operativa: ""
+  observacoes: ""
+
+criterios:
+  tensao_min_pu: 0.95
+  tensao_max_pu: 1.05
+  carregamento_max_percent: 100
+
+barras:
+  - numero:
+    nome:
+    tipo: # Slack | PV | PQ
+    tensao_nominal_kv:
+    v_pu:
+    angulo_graus:
+    area: 1
+    zona: 1
+    observacoes:
+
+geradores:
+  - id:
+    barra:
+    nome:
+    status: fechado
+    pg_mw:
+    qg_mvar:
+    pmin_mw:
+    pmax_mw:
+    qmin_mvar:
+    qmax_mvar:
+    v_setpoint_pu:
+    barra_regulada:
+    tipo_fonte:
+    observacoes:
+
+cargas:
+  - id:
+    barra:
+    nome:
+    status: fechado
+    pl_mw:
+    ql_mvar:
+    fator_potencia:
+    tipo_fp: # indutivo | capacitivo
+    modelo_carga:
+      tipo: potencia_constante # potencia_constante | corrente_constante | impedancia_constante | zip
+      p_constante_percent: 100
+      p_corrente_percent: 0
+      p_impedancia_percent: 0
+      q_constante_percent: 100
+      q_corrente_percent: 0
+      q_impedancia_percent: 0
+    observacoes:
+
+ramos:
+  - id:
+    nome:
+    tipo: linha
+    de:
+    para:
+    circuito: 1
+    status: fechado
+    r_pu:
+    x_pu:
+    b_pu: 0
+    g_pu: 0
+    limite_mva:
+    observacoes:
+
+transformadores:
+  - id:
+    nome:
+    de:
+    para:
+    circuito: 1
+    status: fechado
+    tensao_de_kv:
+    tensao_para_kv:
+    r_pu:
+    x_pu:
+    b_pu: 0
+    g_pu: 0
+    limite_mva:
+    tap: 1.0
+    defasagem_graus: 0
+    controle_automatico: false
+    barra_controlada:
+    v_alvo_pu:
+    v_min_pu:
+    v_max_pu:
+    observacoes:
+
+shunts:
+  - id:
+    nome:
+    barra:
+    tipo: # capacitor | reator | shunt_generico
+    status: aberto
+    q_mvar:
+    g_mw: 0
+    observacoes:
+
+compensadores_sincronos:
+  - id:
+    barra:
+    nome:
+    status: aberto
+    pg_mw: 0
+    qg_mvar: 0
+    qmin_mvar:
+    qmax_mvar:
+    v_setpoint_pu:
+    barra_regulada:
+    observacoes:
+
+geracao_distribuida:
+  - id:
+    barra:
+    nome:
+    status: aberto
+    pg_mw:
+    qg_mvar:
+    fator_potencia:
+    tipo_fonte: # solar | eolica | renovavel | outro
+    despachavel: false
+    observacoes:
+
+cenarios:
+  - nome:
+    descricao:
+    objetivo:
+    alteracoes:
+      cargas: []
+      geradores: []
+      shunts: []
+      transformadores: []
+      compensadores_sincronos: []
+      geracao_distribuida: []
+      modelo_carga: []
+    saidas:
+      - tensoes_barras
+      - angulos_barras
+      - fluxos_linhas_pq
+      - perdas_ativas
+      - perdas_reativas
+      - carregamento_linhas
+      - geracao_pq
+      - resumo_tecnico
+
+saidas_desejadas:
+  - tensoes_barras
+  - angulos_barras
+  - fluxos_linhas_pq
+  - perdas_ativas
+  - perdas_reativas
+  - carregamento_linhas
+  - geracao_pq
+  - tensao_minima
+  - tensao_maxima
+  - linha_mais_carregada
+  - violacoes_tensao
+  - violacoes_carregamento
+  - tabela_comparativa
+  - resumo_tecnico
+  - conclusao_relatorio
+  - prints_necessarios
+
+tabela_resultados:
+  modelo: "" # variacao_carga_ativa | variacao_carga_reativa | modelagem_carga | transformador_tap | geracao_distribuida | personalizada
+  colunas: []
+
+prints_necessarios:
+  - tela_principal
+  - tensoes_modulo_angulo
+  - fluxos_pq_ramos
+  - carregamento_linhas
+  - status_equipamentos
+  - relatorio_fluxo_potencia
+
+execucao:
+  criar_logs: true
+  pasta_base_logs: "logs"
+  salvar_entrada_original: true
+  salvar_yaml_estruturado: true
+  exportar_csv: true
+  gerar_resumo_markdown: true
+  observacoes:
